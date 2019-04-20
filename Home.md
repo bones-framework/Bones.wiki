@@ -24,3 +24,9 @@ For more high-end embedded devices like the ones found in your smart phone or in
 Regarding target audience and devices
 The main distinction here is between general purpose computers and goal tailored deterministic embedded systems like a thermostat or a microwave. We target the latter.
 
+Design
+
+We really like thinking of an embedded system as a machine or a skeleton. And therefore the design we've chosen is the one of a describing the program as a state machine which operates through signals which are chained, wrapped and defined by modules made by the user.
+Signals are the main medium of communications between the different modules describing the peripherials. Which are used either as a general event which should be handled by some other module, or as an output data which should be chained and passed over as the input of another module, resembling a wire (we prefer the term nerve). Basically, signals are interrupts which are defined,.wrapped and submitted either directly to the system (invocation, blocking), or indirectly to a queue managed by a simple FIFS scheduler (queue, async).
+
+A module lives in only one context which is the core context connecting all the modules and routing the signals from one module to another. 
